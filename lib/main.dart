@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:hagale/presentacion/screens/welcome_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hagale/presentation/screens/welcome_screen.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main(){
-  runApp(const HagaleApp());
+  runApp(
+    const ProviderScope(child: HagaleApp())
+    );
 
 }
 
