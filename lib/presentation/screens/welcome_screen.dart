@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hagale/presentation/screens/cursos_list_screen.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class WelcomeScreen extends StatelessWidget{
@@ -28,6 +29,9 @@ class WelcomeScreen extends StatelessWidget{
               ShadButton(
                 onPressed: (){
                   debugPrint('boton presionado');
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (context)=> const CursosListScreen()),
+                  );
                 },
                 child: const Text("Iniciar"),
               )
