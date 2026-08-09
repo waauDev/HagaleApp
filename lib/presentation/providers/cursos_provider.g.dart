@@ -13,14 +13,14 @@ part of 'cursos_provider.dart';
 final cursosProvider = CursosNotifierProvider._();
 
 final class CursosNotifierProvider
-    extends $NotifierProvider<CursosNotifier, List<Curso>> {
+    extends $AsyncNotifierProvider<CursosNotifier, List<Curso>> {
   CursosNotifierProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'cursosProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -31,29 +31,21 @@ final class CursosNotifierProvider
   @$internal
   @override
   CursosNotifier create() => CursosNotifier();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(List<Curso> value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<List<Curso>>(value),
-    );
-  }
 }
 
-String _$cursosNotifierHash() => r'9c7a0ea7b0f2bff08905cc83819c2d3a766e1887';
+String _$cursosNotifierHash() => r'be26c3d08d924272b953fb36fc11c944f36f4d60';
 
-abstract class _$CursosNotifier extends $Notifier<List<Curso>> {
-  List<Curso> build();
+abstract class _$CursosNotifier extends $AsyncNotifier<List<Curso>> {
+  FutureOr<List<Curso>> build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<List<Curso>, List<Curso>>;
+    final ref = this.ref as $Ref<AsyncValue<List<Curso>>, List<Curso>>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<List<Curso>, List<Curso>>,
-              List<Curso>,
+              AnyNotifier<AsyncValue<List<Curso>>, List<Curso>>,
+              AsyncValue<List<Curso>>,
               Object?,
               Object?
             >;

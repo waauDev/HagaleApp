@@ -1,25 +1,25 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../domain/entities/curso.dart';
+import '../../data/local/database.dart';
+import '../../data/repositories/curso_repository.dart';
 
 part 'cursos_provider.g.dart';
 
-@riverpod
+final _db = AppDatabase();
+final _repo = CursoRepository(_db);
+
+
+@Riverpod(keepAlive:true)
 class CursosNotifier extends _$CursosNotifier {
   @override
-  List<Curso> build() {
-    // Por ahora, datos de ejemplo. Más adelante esto vendrá de un repositorio.
-    return [
-      const Curso(
-        id: '1',
-        usuarioId: 'u1',
-        nombre: 'Natación',
-        categoria: 'Deporte',
-        nivelActual: 'Fundamentación',
-      ),
-    ];
+  Future <List<Curso>> build() async{
+    return _repo.obtenerCursos();
   }
 
-  void agregarCurso(Curso curso) {
-    state = [...state, curso];
+  Future <void> agregarCurso(Curso curso) async{
+    await _repo.agregarCurso(curso);
+    ref.invalidateSelf();
+    await future;
   }
+
 }

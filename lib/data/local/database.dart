@@ -1,8 +1,6 @@
-import 'dart:io';
+
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
+import 'package:drift_flutter/drift_flutter.dart';
 
 part 'database.g.dart';
 
@@ -21,16 +19,19 @@ class CursosTable extends Table {
 
 @DriftDatabase(tables: [CursosTable])
 class AppDatabase extends _$AppDatabase {
-  AppDatabase() : super(_abrirConexion());
+  AppDatabase() : super(_conectarConDriftFlutter());
 
   @override
   int get schemaVersion => 1;
+
+  static QueryExecutor _conectarConDriftFlutter(){
+    return driftDatabase(
+      name:'hagale_db',
+      web:DriftWebOptions(
+        sqlite3Wasm: Uri.parse('sqlite3.wasm'), 
+        driftWorker: Uri.parse('driftworker.js'), 
+      ),
+    );
+  }
 }
 
-LazyDatabase _abrirConexion() {
-  return LazyDatabase(() async {
-    final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'hagale.sqlite'));
-    return NativeDatabase.createInBackground(file);
-  });
-}
