@@ -35,12 +35,27 @@ class CiclosTable extends Table{
   Set<Column> get primaryKey =>{id};
 }
 
-@DriftDatabase(tables: [CursosTable, CiclosTable])
+class ClasesTable extends Table {
+  TextColumn get id => text()();
+  TextColumn get cicloId => text()();
+  IntColumn get numeroClase => integer()();
+  DateTimeColumn get fecha => dateTime()();
+  TextColumn get estado => text().withDefault(const Constant('pendiente'))();
+  BoolColumn get asistio => boolean().withDefault(const Constant(false))();
+  BoolColumn get esEvaluacion => boolean().withDefault(const Constant(false))();
+  TextColumn get observaciones => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+}
+
+@DriftDatabase(tables: [CursosTable, CiclosTable, ClasesTable])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_conectarConDriftFlutter());
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -48,7 +63,7 @@ class AppDatabase extends _$AppDatabase {
       await m.createAll();
     },
     onUpgrade: (Migrator m, int from, int to) async{
-      if(from <2){
+      if(from <3){
         await m.createTable(ciclosTable);
       }
     }

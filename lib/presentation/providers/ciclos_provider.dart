@@ -16,10 +16,16 @@ class CiclosPorCurso extends _$CiclosPorCurso {
     return _repo.obtenerCiclosPorCurso(cursoId);
   }
 
-  Future<void> agregarCiclo(Ciclo ciclo) async{
-    await _repo.agregarCiclo(ciclo);
+  Future <void> crearCicloConClases({
+    required Ciclo ciclo,
+    required int numeroClaseEvaluacion
+  })async{
+    await _repo.crearCicloConClases(
+      ciclo: ciclo, 
+      numeroClaseEvaluacion: numeroClaseEvaluacion);
     ref.invalidateSelf();
     await future;
   }
+  
   
 }

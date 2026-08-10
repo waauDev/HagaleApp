@@ -2,6 +2,8 @@
 import 'package:drift/drift.dart';
 import 'package:hagale/data/local/database.dart';
 import 'package:hagale/domain/entities/ciclo.dart';
+import 'package:hagale/domain/entities/clase.dart';
+import 'package:hagale/domain/entities/generador_clases.dart';
 
 class CicloRepository {
   final AppDatabase db;
@@ -36,24 +38,76 @@ class CicloRepository {
     return filas.map(_mapFilaACiclo).toList();
   }
 
-  Future <void> agregarCiclo(Ciclo ciclo) async{
-    await db.into(db.ciclosTable).insert(
-      CiclosTableCompanion.insert(
-        id: ciclo.id,
-        cursoId: ciclo.cursoId,
-        profesorId: ciclo.profesorId,
-        numeroCiclo: ciclo.numeroCiclo,
-        anio: ciclo.anio,
-        totalClases: ciclo.totalClases,
-        diasClase: ciclo.diasClase.map((d)=> d.name).join(','),
-        horaInicio: ciclo.horaInicio,
-        horaFin: ciclo.horaFin,
-        fechaInicio: ciclo.fechaInicio,
-        fechaFin: ciclo.fechaFin,
-        lugar: Value(ciclo.lugar),
+  Future<void>crearCicloConClases({
+    required Ciclo ciclo,
+    required int numeroClaseEvaluacion,
+  })async{
 
-      )
-    );
+    final fechas = generarFechasClases(
+      fechaInicio: ciclo.fechaInicio, 
+      diasClase: ciclo.diasClase, 
+      totalClases: ciclo.totalClases
+      );
+    
+    final cicloConFechaFinCalculada = Ciclo(
+      id: ciclo.id, 
+      cursoId: ciclo.cursoId, 
+      profesorId: ciclo.profesorId, 
+      numeroCiclo: ciclo.numeroCiclo, 
+      anio: ciclo.anio, 
+      totalClases: ciclo.totalClases, 
+      diasClase: ciclo.diasClase, 
+      horaInicio: ciclo.horaInicio, 
+      horaFin: ciclo.horaFin, 
+      fechaInicio: ciclo.fechaInicio, 
+      fechaFin: fechas.last,
+      lugar: ciclo.lugar
+      );
+
+      final clases = List.generate(fechas.length,(i){
+        final numero = i+1;
+        return Clase(
+        id: '${ciclo.id}-clase-$numero', 
+        cicloId: ciclo.id,
+        numeroClase: numero,
+        fecha: fechas[i],
+        esEvaluacion: numero == numeroClaseEvaluacion,
+        );
+      });
+
+      await db.transaction(() async{
+        await db.into(db.ciclosTable).insert(
+          CiclosTableCompanion.insert(
+            id: cicloConFechaFinCalculada.id, 
+            cursoId: cicloConFechaFinCalculada.cursoId, 
+            profesorId: cicloConFechaFinCalculada.profesorId, 
+            numeroCiclo: cicloConFechaFinCalculada.numeroCiclo, 
+            anio: cicloConFechaFinCalculada.anio, 
+            totalClases: cicloConFechaFinCalculada.totalClases, 
+            diasClase: cicloConFechaFinCalculada.diasClase.map((d)=>d.name).join(','), 
+            horaInicio: cicloConFechaFinCalculada.horaInicio, 
+            horaFin: cicloConFechaFinCalculada.horaFin, 
+            fechaInicio: cicloConFechaFinCalculada.fechaInicio, 
+            fechaFin: cicloConFechaFinCalculada.fechaFin,
+            lugar: Value(cicloConFechaFinCalculada.lugar),
+            )
+        );
+
+        await db.batch((batch){
+          batch.insertAll(
+            db.clasesTable,
+            clases.map(
+              (c) => ClasesTableCompanion.insert(
+                id: c.id,
+                cicloId:c.cicloId,
+                numeroClase: c.numeroClase,
+                fecha: c.fecha,
+                esEvaluacion: Value(c.esEvaluacion),
+              ),
+            ),
+
+          );
+        });
+      });
   }
-
 }

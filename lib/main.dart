@@ -19,6 +19,7 @@ class HagaleApp extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return ShadApp.router(
+      
       title: 'Hágale',
       theme: ShadThemeData(
         colorScheme: const ShadZincColorScheme.light(),

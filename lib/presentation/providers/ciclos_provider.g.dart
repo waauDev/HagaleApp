@@ -50,7 +50,7 @@ final class CiclosPorCursoProvider
   }
 }
 
-String _$ciclosPorCursoHash() => r'18d86789cd3a2bd15f00d085f7ec007faac3252b';
+String _$ciclosPorCursoHash() => r'e1955c9cfce6268cc9c165ed88b044603e23f498';
 
 final class CiclosPorCursoFamily extends $Family
     with

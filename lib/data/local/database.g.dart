@@ -1192,11 +1192,538 @@ class CiclosTableCompanion extends UpdateCompanion<CiclosTableData> {
   }
 }
 
+class $ClasesTableTable extends ClasesTable
+    with TableInfo<$ClasesTableTable, ClasesTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ClasesTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cicloIdMeta = const VerificationMeta(
+    'cicloId',
+  );
+  @override
+  late final GeneratedColumn<String> cicloId = GeneratedColumn<String>(
+    'ciclo_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _numeroClaseMeta = const VerificationMeta(
+    'numeroClase',
+  );
+  @override
+  late final GeneratedColumn<int> numeroClase = GeneratedColumn<int>(
+    'numero_clase',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fechaMeta = const VerificationMeta('fecha');
+  @override
+  late final GeneratedColumn<DateTime> fecha = GeneratedColumn<DateTime>(
+    'fecha',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _estadoMeta = const VerificationMeta('estado');
+  @override
+  late final GeneratedColumn<String> estado = GeneratedColumn<String>(
+    'estado',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('pendiente'),
+  );
+  static const VerificationMeta _asistioMeta = const VerificationMeta(
+    'asistio',
+  );
+  @override
+  late final GeneratedColumn<bool> asistio = GeneratedColumn<bool>(
+    'asistio',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("asistio" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _esEvaluacionMeta = const VerificationMeta(
+    'esEvaluacion',
+  );
+  @override
+  late final GeneratedColumn<bool> esEvaluacion = GeneratedColumn<bool>(
+    'es_evaluacion',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("es_evaluacion" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _observacionesMeta = const VerificationMeta(
+    'observaciones',
+  );
+  @override
+  late final GeneratedColumn<String> observaciones = GeneratedColumn<String>(
+    'observaciones',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    cicloId,
+    numeroClase,
+    fecha,
+    estado,
+    asistio,
+    esEvaluacion,
+    observaciones,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'clases_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ClasesTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('ciclo_id')) {
+      context.handle(
+        _cicloIdMeta,
+        cicloId.isAcceptableOrUnknown(data['ciclo_id']!, _cicloIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cicloIdMeta);
+    }
+    if (data.containsKey('numero_clase')) {
+      context.handle(
+        _numeroClaseMeta,
+        numeroClase.isAcceptableOrUnknown(
+          data['numero_clase']!,
+          _numeroClaseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_numeroClaseMeta);
+    }
+    if (data.containsKey('fecha')) {
+      context.handle(
+        _fechaMeta,
+        fecha.isAcceptableOrUnknown(data['fecha']!, _fechaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fechaMeta);
+    }
+    if (data.containsKey('estado')) {
+      context.handle(
+        _estadoMeta,
+        estado.isAcceptableOrUnknown(data['estado']!, _estadoMeta),
+      );
+    }
+    if (data.containsKey('asistio')) {
+      context.handle(
+        _asistioMeta,
+        asistio.isAcceptableOrUnknown(data['asistio']!, _asistioMeta),
+      );
+    }
+    if (data.containsKey('es_evaluacion')) {
+      context.handle(
+        _esEvaluacionMeta,
+        esEvaluacion.isAcceptableOrUnknown(
+          data['es_evaluacion']!,
+          _esEvaluacionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('observaciones')) {
+      context.handle(
+        _observacionesMeta,
+        observaciones.isAcceptableOrUnknown(
+          data['observaciones']!,
+          _observacionesMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ClasesTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ClasesTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      cicloId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ciclo_id'],
+      )!,
+      numeroClase: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}numero_clase'],
+      )!,
+      fecha: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fecha'],
+      )!,
+      estado: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}estado'],
+      )!,
+      asistio: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}asistio'],
+      )!,
+      esEvaluacion: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}es_evaluacion'],
+      )!,
+      observaciones: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}observaciones'],
+      ),
+    );
+  }
+
+  @override
+  $ClasesTableTable createAlias(String alias) {
+    return $ClasesTableTable(attachedDatabase, alias);
+  }
+}
+
+class ClasesTableData extends DataClass implements Insertable<ClasesTableData> {
+  final String id;
+  final String cicloId;
+  final int numeroClase;
+  final DateTime fecha;
+  final String estado;
+  final bool asistio;
+  final bool esEvaluacion;
+  final String? observaciones;
+  const ClasesTableData({
+    required this.id,
+    required this.cicloId,
+    required this.numeroClase,
+    required this.fecha,
+    required this.estado,
+    required this.asistio,
+    required this.esEvaluacion,
+    this.observaciones,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['ciclo_id'] = Variable<String>(cicloId);
+    map['numero_clase'] = Variable<int>(numeroClase);
+    map['fecha'] = Variable<DateTime>(fecha);
+    map['estado'] = Variable<String>(estado);
+    map['asistio'] = Variable<bool>(asistio);
+    map['es_evaluacion'] = Variable<bool>(esEvaluacion);
+    if (!nullToAbsent || observaciones != null) {
+      map['observaciones'] = Variable<String>(observaciones);
+    }
+    return map;
+  }
+
+  ClasesTableCompanion toCompanion(bool nullToAbsent) {
+    return ClasesTableCompanion(
+      id: Value(id),
+      cicloId: Value(cicloId),
+      numeroClase: Value(numeroClase),
+      fecha: Value(fecha),
+      estado: Value(estado),
+      asistio: Value(asistio),
+      esEvaluacion: Value(esEvaluacion),
+      observaciones: observaciones == null && nullToAbsent
+          ? const Value.absent()
+          : Value(observaciones),
+    );
+  }
+
+  factory ClasesTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ClasesTableData(
+      id: serializer.fromJson<String>(json['id']),
+      cicloId: serializer.fromJson<String>(json['cicloId']),
+      numeroClase: serializer.fromJson<int>(json['numeroClase']),
+      fecha: serializer.fromJson<DateTime>(json['fecha']),
+      estado: serializer.fromJson<String>(json['estado']),
+      asistio: serializer.fromJson<bool>(json['asistio']),
+      esEvaluacion: serializer.fromJson<bool>(json['esEvaluacion']),
+      observaciones: serializer.fromJson<String?>(json['observaciones']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'cicloId': serializer.toJson<String>(cicloId),
+      'numeroClase': serializer.toJson<int>(numeroClase),
+      'fecha': serializer.toJson<DateTime>(fecha),
+      'estado': serializer.toJson<String>(estado),
+      'asistio': serializer.toJson<bool>(asistio),
+      'esEvaluacion': serializer.toJson<bool>(esEvaluacion),
+      'observaciones': serializer.toJson<String?>(observaciones),
+    };
+  }
+
+  ClasesTableData copyWith({
+    String? id,
+    String? cicloId,
+    int? numeroClase,
+    DateTime? fecha,
+    String? estado,
+    bool? asistio,
+    bool? esEvaluacion,
+    Value<String?> observaciones = const Value.absent(),
+  }) => ClasesTableData(
+    id: id ?? this.id,
+    cicloId: cicloId ?? this.cicloId,
+    numeroClase: numeroClase ?? this.numeroClase,
+    fecha: fecha ?? this.fecha,
+    estado: estado ?? this.estado,
+    asistio: asistio ?? this.asistio,
+    esEvaluacion: esEvaluacion ?? this.esEvaluacion,
+    observaciones: observaciones.present
+        ? observaciones.value
+        : this.observaciones,
+  );
+  ClasesTableData copyWithCompanion(ClasesTableCompanion data) {
+    return ClasesTableData(
+      id: data.id.present ? data.id.value : this.id,
+      cicloId: data.cicloId.present ? data.cicloId.value : this.cicloId,
+      numeroClase: data.numeroClase.present
+          ? data.numeroClase.value
+          : this.numeroClase,
+      fecha: data.fecha.present ? data.fecha.value : this.fecha,
+      estado: data.estado.present ? data.estado.value : this.estado,
+      asistio: data.asistio.present ? data.asistio.value : this.asistio,
+      esEvaluacion: data.esEvaluacion.present
+          ? data.esEvaluacion.value
+          : this.esEvaluacion,
+      observaciones: data.observaciones.present
+          ? data.observaciones.value
+          : this.observaciones,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ClasesTableData(')
+          ..write('id: $id, ')
+          ..write('cicloId: $cicloId, ')
+          ..write('numeroClase: $numeroClase, ')
+          ..write('fecha: $fecha, ')
+          ..write('estado: $estado, ')
+          ..write('asistio: $asistio, ')
+          ..write('esEvaluacion: $esEvaluacion, ')
+          ..write('observaciones: $observaciones')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    cicloId,
+    numeroClase,
+    fecha,
+    estado,
+    asistio,
+    esEvaluacion,
+    observaciones,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ClasesTableData &&
+          other.id == this.id &&
+          other.cicloId == this.cicloId &&
+          other.numeroClase == this.numeroClase &&
+          other.fecha == this.fecha &&
+          other.estado == this.estado &&
+          other.asistio == this.asistio &&
+          other.esEvaluacion == this.esEvaluacion &&
+          other.observaciones == this.observaciones);
+}
+
+class ClasesTableCompanion extends UpdateCompanion<ClasesTableData> {
+  final Value<String> id;
+  final Value<String> cicloId;
+  final Value<int> numeroClase;
+  final Value<DateTime> fecha;
+  final Value<String> estado;
+  final Value<bool> asistio;
+  final Value<bool> esEvaluacion;
+  final Value<String?> observaciones;
+  final Value<int> rowid;
+  const ClasesTableCompanion({
+    this.id = const Value.absent(),
+    this.cicloId = const Value.absent(),
+    this.numeroClase = const Value.absent(),
+    this.fecha = const Value.absent(),
+    this.estado = const Value.absent(),
+    this.asistio = const Value.absent(),
+    this.esEvaluacion = const Value.absent(),
+    this.observaciones = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ClasesTableCompanion.insert({
+    required String id,
+    required String cicloId,
+    required int numeroClase,
+    required DateTime fecha,
+    this.estado = const Value.absent(),
+    this.asistio = const Value.absent(),
+    this.esEvaluacion = const Value.absent(),
+    this.observaciones = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       cicloId = Value(cicloId),
+       numeroClase = Value(numeroClase),
+       fecha = Value(fecha);
+  static Insertable<ClasesTableData> custom({
+    Expression<String>? id,
+    Expression<String>? cicloId,
+    Expression<int>? numeroClase,
+    Expression<DateTime>? fecha,
+    Expression<String>? estado,
+    Expression<bool>? asistio,
+    Expression<bool>? esEvaluacion,
+    Expression<String>? observaciones,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (cicloId != null) 'ciclo_id': cicloId,
+      if (numeroClase != null) 'numero_clase': numeroClase,
+      if (fecha != null) 'fecha': fecha,
+      if (estado != null) 'estado': estado,
+      if (asistio != null) 'asistio': asistio,
+      if (esEvaluacion != null) 'es_evaluacion': esEvaluacion,
+      if (observaciones != null) 'observaciones': observaciones,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ClasesTableCompanion copyWith({
+    Value<String>? id,
+    Value<String>? cicloId,
+    Value<int>? numeroClase,
+    Value<DateTime>? fecha,
+    Value<String>? estado,
+    Value<bool>? asistio,
+    Value<bool>? esEvaluacion,
+    Value<String?>? observaciones,
+    Value<int>? rowid,
+  }) {
+    return ClasesTableCompanion(
+      id: id ?? this.id,
+      cicloId: cicloId ?? this.cicloId,
+      numeroClase: numeroClase ?? this.numeroClase,
+      fecha: fecha ?? this.fecha,
+      estado: estado ?? this.estado,
+      asistio: asistio ?? this.asistio,
+      esEvaluacion: esEvaluacion ?? this.esEvaluacion,
+      observaciones: observaciones ?? this.observaciones,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (cicloId.present) {
+      map['ciclo_id'] = Variable<String>(cicloId.value);
+    }
+    if (numeroClase.present) {
+      map['numero_clase'] = Variable<int>(numeroClase.value);
+    }
+    if (fecha.present) {
+      map['fecha'] = Variable<DateTime>(fecha.value);
+    }
+    if (estado.present) {
+      map['estado'] = Variable<String>(estado.value);
+    }
+    if (asistio.present) {
+      map['asistio'] = Variable<bool>(asistio.value);
+    }
+    if (esEvaluacion.present) {
+      map['es_evaluacion'] = Variable<bool>(esEvaluacion.value);
+    }
+    if (observaciones.present) {
+      map['observaciones'] = Variable<String>(observaciones.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ClasesTableCompanion(')
+          ..write('id: $id, ')
+          ..write('cicloId: $cicloId, ')
+          ..write('numeroClase: $numeroClase, ')
+          ..write('fecha: $fecha, ')
+          ..write('estado: $estado, ')
+          ..write('asistio: $asistio, ')
+          ..write('esEvaluacion: $esEvaluacion, ')
+          ..write('observaciones: $observaciones, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $CursosTableTable cursosTable = $CursosTableTable(this);
   late final $CiclosTableTable ciclosTable = $CiclosTableTable(this);
+  late final $ClasesTableTable clasesTable = $ClasesTableTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1204,6 +1731,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     cursosTable,
     ciclosTable,
+    clasesTable,
   ];
 }
 
@@ -1792,6 +2320,269 @@ typedef $$CiclosTableTableProcessedTableManager =
       CiclosTableData,
       PrefetchHooks Function()
     >;
+typedef $$ClasesTableTableCreateCompanionBuilder =
+    ClasesTableCompanion Function({
+      required String id,
+      required String cicloId,
+      required int numeroClase,
+      required DateTime fecha,
+      Value<String> estado,
+      Value<bool> asistio,
+      Value<bool> esEvaluacion,
+      Value<String?> observaciones,
+      Value<int> rowid,
+    });
+typedef $$ClasesTableTableUpdateCompanionBuilder =
+    ClasesTableCompanion Function({
+      Value<String> id,
+      Value<String> cicloId,
+      Value<int> numeroClase,
+      Value<DateTime> fecha,
+      Value<String> estado,
+      Value<bool> asistio,
+      Value<bool> esEvaluacion,
+      Value<String?> observaciones,
+      Value<int> rowid,
+    });
+
+class $$ClasesTableTableFilterComposer
+    extends Composer<_$AppDatabase, $ClasesTableTable> {
+  $$ClasesTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cicloId => $composableBuilder(
+    column: $table.cicloId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get numeroClase => $composableBuilder(
+    column: $table.numeroClase,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fecha => $composableBuilder(
+    column: $table.fecha,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get estado => $composableBuilder(
+    column: $table.estado,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get asistio => $composableBuilder(
+    column: $table.asistio,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get esEvaluacion => $composableBuilder(
+    column: $table.esEvaluacion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get observaciones => $composableBuilder(
+    column: $table.observaciones,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ClasesTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $ClasesTableTable> {
+  $$ClasesTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cicloId => $composableBuilder(
+    column: $table.cicloId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get numeroClase => $composableBuilder(
+    column: $table.numeroClase,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fecha => $composableBuilder(
+    column: $table.fecha,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get estado => $composableBuilder(
+    column: $table.estado,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get asistio => $composableBuilder(
+    column: $table.asistio,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get esEvaluacion => $composableBuilder(
+    column: $table.esEvaluacion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get observaciones => $composableBuilder(
+    column: $table.observaciones,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ClasesTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ClasesTableTable> {
+  $$ClasesTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get cicloId =>
+      $composableBuilder(column: $table.cicloId, builder: (column) => column);
+
+  GeneratedColumn<int> get numeroClase => $composableBuilder(
+    column: $table.numeroClase,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get fecha =>
+      $composableBuilder(column: $table.fecha, builder: (column) => column);
+
+  GeneratedColumn<String> get estado =>
+      $composableBuilder(column: $table.estado, builder: (column) => column);
+
+  GeneratedColumn<bool> get asistio =>
+      $composableBuilder(column: $table.asistio, builder: (column) => column);
+
+  GeneratedColumn<bool> get esEvaluacion => $composableBuilder(
+    column: $table.esEvaluacion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get observaciones => $composableBuilder(
+    column: $table.observaciones,
+    builder: (column) => column,
+  );
+}
+
+class $$ClasesTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ClasesTableTable,
+          ClasesTableData,
+          $$ClasesTableTableFilterComposer,
+          $$ClasesTableTableOrderingComposer,
+          $$ClasesTableTableAnnotationComposer,
+          $$ClasesTableTableCreateCompanionBuilder,
+          $$ClasesTableTableUpdateCompanionBuilder,
+          (
+            ClasesTableData,
+            BaseReferences<_$AppDatabase, $ClasesTableTable, ClasesTableData>,
+          ),
+          ClasesTableData,
+          PrefetchHooks Function()
+        > {
+  $$ClasesTableTableTableManager(_$AppDatabase db, $ClasesTableTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ClasesTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ClasesTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ClasesTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> cicloId = const Value.absent(),
+                Value<int> numeroClase = const Value.absent(),
+                Value<DateTime> fecha = const Value.absent(),
+                Value<String> estado = const Value.absent(),
+                Value<bool> asistio = const Value.absent(),
+                Value<bool> esEvaluacion = const Value.absent(),
+                Value<String?> observaciones = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ClasesTableCompanion(
+                id: id,
+                cicloId: cicloId,
+                numeroClase: numeroClase,
+                fecha: fecha,
+                estado: estado,
+                asistio: asistio,
+                esEvaluacion: esEvaluacion,
+                observaciones: observaciones,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String cicloId,
+                required int numeroClase,
+                required DateTime fecha,
+                Value<String> estado = const Value.absent(),
+                Value<bool> asistio = const Value.absent(),
+                Value<bool> esEvaluacion = const Value.absent(),
+                Value<String?> observaciones = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ClasesTableCompanion.insert(
+                id: id,
+                cicloId: cicloId,
+                numeroClase: numeroClase,
+                fecha: fecha,
+                estado: estado,
+                asistio: asistio,
+                esEvaluacion: esEvaluacion,
+                observaciones: observaciones,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ClasesTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ClasesTableTable,
+      ClasesTableData,
+      $$ClasesTableTableFilterComposer,
+      $$ClasesTableTableOrderingComposer,
+      $$ClasesTableTableAnnotationComposer,
+      $$ClasesTableTableCreateCompanionBuilder,
+      $$ClasesTableTableUpdateCompanionBuilder,
+      (
+        ClasesTableData,
+        BaseReferences<_$AppDatabase, $ClasesTableTable, ClasesTableData>,
+      ),
+      ClasesTableData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1800,4 +2591,6 @@ class $AppDatabaseManager {
       $$CursosTableTableTableManager(_db, _db.cursosTable);
   $$CiclosTableTableTableManager get ciclosTable =>
       $$CiclosTableTableTableManager(_db, _db.ciclosTable);
+  $$ClasesTableTableTableManager get clasesTable =>
+      $$ClasesTableTableTableManager(_db, _db.clasesTable);
 }

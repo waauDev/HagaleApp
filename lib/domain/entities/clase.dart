@@ -10,7 +10,7 @@ class Clase {
   final bool esEvaluacion;
   final String? observaciones;
 
-  const Clase({
+  const Clase( {
     required this.id, 
     required this.cicloId, 
     required this.numeroClase, 
