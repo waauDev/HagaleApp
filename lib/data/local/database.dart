@@ -17,12 +17,43 @@ class CursosTable extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [CursosTable])
+class CiclosTable extends Table{
+  TextColumn get id => text()();
+  TextColumn get cursoId => text()();
+  TextColumn get profesorId => text()();
+  IntColumn get numeroCiclo => integer()();
+  IntColumn get anio => integer()();
+  IntColumn get totalClases => integer()();
+  TextColumn get diasClase => text()();
+  TextColumn get horaInicio => text()();
+  TextColumn get horaFin => text()();
+  DateTimeColumn get fechaInicio => dateTime()();
+  DateTimeColumn get fechaFin => dateTime()();
+  TextColumn get lugar => text().nullable()();
+  
+  @override
+  Set<Column> get primaryKey =>{id};
+}
+
+@DriftDatabase(tables: [CursosTable, CiclosTable])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_conectarConDriftFlutter());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (Migrator m) async{
+      await m.createAll();
+    },
+    onUpgrade: (Migrator m, int from, int to) async{
+      if(from <2){
+        await m.createTable(ciclosTable);
+      }
+    }
+
+  );
 
   static QueryExecutor _conectarConDriftFlutter(){
     return driftDatabase(

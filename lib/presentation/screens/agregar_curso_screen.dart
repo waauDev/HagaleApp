@@ -13,7 +13,7 @@ class AgregarCursoScreen extends ConsumerStatefulWidget{
   const AgregarCursoScreen({super.key});
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState()=> _AgregarCursoScreenState();
+  ConsumerState<AgregarCursoScreen> createState()=> _AgregarCursoScreenState();
 }
 
 class _AgregarCursoScreenState extends ConsumerState<AgregarCursoScreen>{

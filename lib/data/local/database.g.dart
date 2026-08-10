@@ -472,15 +472,739 @@ class CursosTableCompanion extends UpdateCompanion<CursosTableData> {
   }
 }
 
+class $CiclosTableTable extends CiclosTable
+    with TableInfo<$CiclosTableTable, CiclosTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CiclosTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cursoIdMeta = const VerificationMeta(
+    'cursoId',
+  );
+  @override
+  late final GeneratedColumn<String> cursoId = GeneratedColumn<String>(
+    'curso_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _profesorIdMeta = const VerificationMeta(
+    'profesorId',
+  );
+  @override
+  late final GeneratedColumn<String> profesorId = GeneratedColumn<String>(
+    'profesor_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _numeroCicloMeta = const VerificationMeta(
+    'numeroCiclo',
+  );
+  @override
+  late final GeneratedColumn<int> numeroCiclo = GeneratedColumn<int>(
+    'numero_ciclo',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _anioMeta = const VerificationMeta('anio');
+  @override
+  late final GeneratedColumn<int> anio = GeneratedColumn<int>(
+    'anio',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalClasesMeta = const VerificationMeta(
+    'totalClases',
+  );
+  @override
+  late final GeneratedColumn<int> totalClases = GeneratedColumn<int>(
+    'total_clases',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _diasClaseMeta = const VerificationMeta(
+    'diasClase',
+  );
+  @override
+  late final GeneratedColumn<String> diasClase = GeneratedColumn<String>(
+    'dias_clase',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _horaInicioMeta = const VerificationMeta(
+    'horaInicio',
+  );
+  @override
+  late final GeneratedColumn<String> horaInicio = GeneratedColumn<String>(
+    'hora_inicio',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _horaFinMeta = const VerificationMeta(
+    'horaFin',
+  );
+  @override
+  late final GeneratedColumn<String> horaFin = GeneratedColumn<String>(
+    'hora_fin',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fechaInicioMeta = const VerificationMeta(
+    'fechaInicio',
+  );
+  @override
+  late final GeneratedColumn<DateTime> fechaInicio = GeneratedColumn<DateTime>(
+    'fecha_inicio',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fechaFinMeta = const VerificationMeta(
+    'fechaFin',
+  );
+  @override
+  late final GeneratedColumn<DateTime> fechaFin = GeneratedColumn<DateTime>(
+    'fecha_fin',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lugarMeta = const VerificationMeta('lugar');
+  @override
+  late final GeneratedColumn<String> lugar = GeneratedColumn<String>(
+    'lugar',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    cursoId,
+    profesorId,
+    numeroCiclo,
+    anio,
+    totalClases,
+    diasClase,
+    horaInicio,
+    horaFin,
+    fechaInicio,
+    fechaFin,
+    lugar,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'ciclos_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CiclosTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('curso_id')) {
+      context.handle(
+        _cursoIdMeta,
+        cursoId.isAcceptableOrUnknown(data['curso_id']!, _cursoIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cursoIdMeta);
+    }
+    if (data.containsKey('profesor_id')) {
+      context.handle(
+        _profesorIdMeta,
+        profesorId.isAcceptableOrUnknown(data['profesor_id']!, _profesorIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profesorIdMeta);
+    }
+    if (data.containsKey('numero_ciclo')) {
+      context.handle(
+        _numeroCicloMeta,
+        numeroCiclo.isAcceptableOrUnknown(
+          data['numero_ciclo']!,
+          _numeroCicloMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_numeroCicloMeta);
+    }
+    if (data.containsKey('anio')) {
+      context.handle(
+        _anioMeta,
+        anio.isAcceptableOrUnknown(data['anio']!, _anioMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_anioMeta);
+    }
+    if (data.containsKey('total_clases')) {
+      context.handle(
+        _totalClasesMeta,
+        totalClases.isAcceptableOrUnknown(
+          data['total_clases']!,
+          _totalClasesMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_totalClasesMeta);
+    }
+    if (data.containsKey('dias_clase')) {
+      context.handle(
+        _diasClaseMeta,
+        diasClase.isAcceptableOrUnknown(data['dias_clase']!, _diasClaseMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_diasClaseMeta);
+    }
+    if (data.containsKey('hora_inicio')) {
+      context.handle(
+        _horaInicioMeta,
+        horaInicio.isAcceptableOrUnknown(data['hora_inicio']!, _horaInicioMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_horaInicioMeta);
+    }
+    if (data.containsKey('hora_fin')) {
+      context.handle(
+        _horaFinMeta,
+        horaFin.isAcceptableOrUnknown(data['hora_fin']!, _horaFinMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_horaFinMeta);
+    }
+    if (data.containsKey('fecha_inicio')) {
+      context.handle(
+        _fechaInicioMeta,
+        fechaInicio.isAcceptableOrUnknown(
+          data['fecha_inicio']!,
+          _fechaInicioMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_fechaInicioMeta);
+    }
+    if (data.containsKey('fecha_fin')) {
+      context.handle(
+        _fechaFinMeta,
+        fechaFin.isAcceptableOrUnknown(data['fecha_fin']!, _fechaFinMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fechaFinMeta);
+    }
+    if (data.containsKey('lugar')) {
+      context.handle(
+        _lugarMeta,
+        lugar.isAcceptableOrUnknown(data['lugar']!, _lugarMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CiclosTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CiclosTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      cursoId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}curso_id'],
+      )!,
+      profesorId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profesor_id'],
+      )!,
+      numeroCiclo: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}numero_ciclo'],
+      )!,
+      anio: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}anio'],
+      )!,
+      totalClases: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_clases'],
+      )!,
+      diasClase: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}dias_clase'],
+      )!,
+      horaInicio: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hora_inicio'],
+      )!,
+      horaFin: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hora_fin'],
+      )!,
+      fechaInicio: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fecha_inicio'],
+      )!,
+      fechaFin: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fecha_fin'],
+      )!,
+      lugar: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lugar'],
+      ),
+    );
+  }
+
+  @override
+  $CiclosTableTable createAlias(String alias) {
+    return $CiclosTableTable(attachedDatabase, alias);
+  }
+}
+
+class CiclosTableData extends DataClass implements Insertable<CiclosTableData> {
+  final String id;
+  final String cursoId;
+  final String profesorId;
+  final int numeroCiclo;
+  final int anio;
+  final int totalClases;
+  final String diasClase;
+  final String horaInicio;
+  final String horaFin;
+  final DateTime fechaInicio;
+  final DateTime fechaFin;
+  final String? lugar;
+  const CiclosTableData({
+    required this.id,
+    required this.cursoId,
+    required this.profesorId,
+    required this.numeroCiclo,
+    required this.anio,
+    required this.totalClases,
+    required this.diasClase,
+    required this.horaInicio,
+    required this.horaFin,
+    required this.fechaInicio,
+    required this.fechaFin,
+    this.lugar,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['curso_id'] = Variable<String>(cursoId);
+    map['profesor_id'] = Variable<String>(profesorId);
+    map['numero_ciclo'] = Variable<int>(numeroCiclo);
+    map['anio'] = Variable<int>(anio);
+    map['total_clases'] = Variable<int>(totalClases);
+    map['dias_clase'] = Variable<String>(diasClase);
+    map['hora_inicio'] = Variable<String>(horaInicio);
+    map['hora_fin'] = Variable<String>(horaFin);
+    map['fecha_inicio'] = Variable<DateTime>(fechaInicio);
+    map['fecha_fin'] = Variable<DateTime>(fechaFin);
+    if (!nullToAbsent || lugar != null) {
+      map['lugar'] = Variable<String>(lugar);
+    }
+    return map;
+  }
+
+  CiclosTableCompanion toCompanion(bool nullToAbsent) {
+    return CiclosTableCompanion(
+      id: Value(id),
+      cursoId: Value(cursoId),
+      profesorId: Value(profesorId),
+      numeroCiclo: Value(numeroCiclo),
+      anio: Value(anio),
+      totalClases: Value(totalClases),
+      diasClase: Value(diasClase),
+      horaInicio: Value(horaInicio),
+      horaFin: Value(horaFin),
+      fechaInicio: Value(fechaInicio),
+      fechaFin: Value(fechaFin),
+      lugar: lugar == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lugar),
+    );
+  }
+
+  factory CiclosTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CiclosTableData(
+      id: serializer.fromJson<String>(json['id']),
+      cursoId: serializer.fromJson<String>(json['cursoId']),
+      profesorId: serializer.fromJson<String>(json['profesorId']),
+      numeroCiclo: serializer.fromJson<int>(json['numeroCiclo']),
+      anio: serializer.fromJson<int>(json['anio']),
+      totalClases: serializer.fromJson<int>(json['totalClases']),
+      diasClase: serializer.fromJson<String>(json['diasClase']),
+      horaInicio: serializer.fromJson<String>(json['horaInicio']),
+      horaFin: serializer.fromJson<String>(json['horaFin']),
+      fechaInicio: serializer.fromJson<DateTime>(json['fechaInicio']),
+      fechaFin: serializer.fromJson<DateTime>(json['fechaFin']),
+      lugar: serializer.fromJson<String?>(json['lugar']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'cursoId': serializer.toJson<String>(cursoId),
+      'profesorId': serializer.toJson<String>(profesorId),
+      'numeroCiclo': serializer.toJson<int>(numeroCiclo),
+      'anio': serializer.toJson<int>(anio),
+      'totalClases': serializer.toJson<int>(totalClases),
+      'diasClase': serializer.toJson<String>(diasClase),
+      'horaInicio': serializer.toJson<String>(horaInicio),
+      'horaFin': serializer.toJson<String>(horaFin),
+      'fechaInicio': serializer.toJson<DateTime>(fechaInicio),
+      'fechaFin': serializer.toJson<DateTime>(fechaFin),
+      'lugar': serializer.toJson<String?>(lugar),
+    };
+  }
+
+  CiclosTableData copyWith({
+    String? id,
+    String? cursoId,
+    String? profesorId,
+    int? numeroCiclo,
+    int? anio,
+    int? totalClases,
+    String? diasClase,
+    String? horaInicio,
+    String? horaFin,
+    DateTime? fechaInicio,
+    DateTime? fechaFin,
+    Value<String?> lugar = const Value.absent(),
+  }) => CiclosTableData(
+    id: id ?? this.id,
+    cursoId: cursoId ?? this.cursoId,
+    profesorId: profesorId ?? this.profesorId,
+    numeroCiclo: numeroCiclo ?? this.numeroCiclo,
+    anio: anio ?? this.anio,
+    totalClases: totalClases ?? this.totalClases,
+    diasClase: diasClase ?? this.diasClase,
+    horaInicio: horaInicio ?? this.horaInicio,
+    horaFin: horaFin ?? this.horaFin,
+    fechaInicio: fechaInicio ?? this.fechaInicio,
+    fechaFin: fechaFin ?? this.fechaFin,
+    lugar: lugar.present ? lugar.value : this.lugar,
+  );
+  CiclosTableData copyWithCompanion(CiclosTableCompanion data) {
+    return CiclosTableData(
+      id: data.id.present ? data.id.value : this.id,
+      cursoId: data.cursoId.present ? data.cursoId.value : this.cursoId,
+      profesorId: data.profesorId.present
+          ? data.profesorId.value
+          : this.profesorId,
+      numeroCiclo: data.numeroCiclo.present
+          ? data.numeroCiclo.value
+          : this.numeroCiclo,
+      anio: data.anio.present ? data.anio.value : this.anio,
+      totalClases: data.totalClases.present
+          ? data.totalClases.value
+          : this.totalClases,
+      diasClase: data.diasClase.present ? data.diasClase.value : this.diasClase,
+      horaInicio: data.horaInicio.present
+          ? data.horaInicio.value
+          : this.horaInicio,
+      horaFin: data.horaFin.present ? data.horaFin.value : this.horaFin,
+      fechaInicio: data.fechaInicio.present
+          ? data.fechaInicio.value
+          : this.fechaInicio,
+      fechaFin: data.fechaFin.present ? data.fechaFin.value : this.fechaFin,
+      lugar: data.lugar.present ? data.lugar.value : this.lugar,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CiclosTableData(')
+          ..write('id: $id, ')
+          ..write('cursoId: $cursoId, ')
+          ..write('profesorId: $profesorId, ')
+          ..write('numeroCiclo: $numeroCiclo, ')
+          ..write('anio: $anio, ')
+          ..write('totalClases: $totalClases, ')
+          ..write('diasClase: $diasClase, ')
+          ..write('horaInicio: $horaInicio, ')
+          ..write('horaFin: $horaFin, ')
+          ..write('fechaInicio: $fechaInicio, ')
+          ..write('fechaFin: $fechaFin, ')
+          ..write('lugar: $lugar')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    cursoId,
+    profesorId,
+    numeroCiclo,
+    anio,
+    totalClases,
+    diasClase,
+    horaInicio,
+    horaFin,
+    fechaInicio,
+    fechaFin,
+    lugar,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CiclosTableData &&
+          other.id == this.id &&
+          other.cursoId == this.cursoId &&
+          other.profesorId == this.profesorId &&
+          other.numeroCiclo == this.numeroCiclo &&
+          other.anio == this.anio &&
+          other.totalClases == this.totalClases &&
+          other.diasClase == this.diasClase &&
+          other.horaInicio == this.horaInicio &&
+          other.horaFin == this.horaFin &&
+          other.fechaInicio == this.fechaInicio &&
+          other.fechaFin == this.fechaFin &&
+          other.lugar == this.lugar);
+}
+
+class CiclosTableCompanion extends UpdateCompanion<CiclosTableData> {
+  final Value<String> id;
+  final Value<String> cursoId;
+  final Value<String> profesorId;
+  final Value<int> numeroCiclo;
+  final Value<int> anio;
+  final Value<int> totalClases;
+  final Value<String> diasClase;
+  final Value<String> horaInicio;
+  final Value<String> horaFin;
+  final Value<DateTime> fechaInicio;
+  final Value<DateTime> fechaFin;
+  final Value<String?> lugar;
+  final Value<int> rowid;
+  const CiclosTableCompanion({
+    this.id = const Value.absent(),
+    this.cursoId = const Value.absent(),
+    this.profesorId = const Value.absent(),
+    this.numeroCiclo = const Value.absent(),
+    this.anio = const Value.absent(),
+    this.totalClases = const Value.absent(),
+    this.diasClase = const Value.absent(),
+    this.horaInicio = const Value.absent(),
+    this.horaFin = const Value.absent(),
+    this.fechaInicio = const Value.absent(),
+    this.fechaFin = const Value.absent(),
+    this.lugar = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CiclosTableCompanion.insert({
+    required String id,
+    required String cursoId,
+    required String profesorId,
+    required int numeroCiclo,
+    required int anio,
+    required int totalClases,
+    required String diasClase,
+    required String horaInicio,
+    required String horaFin,
+    required DateTime fechaInicio,
+    required DateTime fechaFin,
+    this.lugar = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       cursoId = Value(cursoId),
+       profesorId = Value(profesorId),
+       numeroCiclo = Value(numeroCiclo),
+       anio = Value(anio),
+       totalClases = Value(totalClases),
+       diasClase = Value(diasClase),
+       horaInicio = Value(horaInicio),
+       horaFin = Value(horaFin),
+       fechaInicio = Value(fechaInicio),
+       fechaFin = Value(fechaFin);
+  static Insertable<CiclosTableData> custom({
+    Expression<String>? id,
+    Expression<String>? cursoId,
+    Expression<String>? profesorId,
+    Expression<int>? numeroCiclo,
+    Expression<int>? anio,
+    Expression<int>? totalClases,
+    Expression<String>? diasClase,
+    Expression<String>? horaInicio,
+    Expression<String>? horaFin,
+    Expression<DateTime>? fechaInicio,
+    Expression<DateTime>? fechaFin,
+    Expression<String>? lugar,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (cursoId != null) 'curso_id': cursoId,
+      if (profesorId != null) 'profesor_id': profesorId,
+      if (numeroCiclo != null) 'numero_ciclo': numeroCiclo,
+      if (anio != null) 'anio': anio,
+      if (totalClases != null) 'total_clases': totalClases,
+      if (diasClase != null) 'dias_clase': diasClase,
+      if (horaInicio != null) 'hora_inicio': horaInicio,
+      if (horaFin != null) 'hora_fin': horaFin,
+      if (fechaInicio != null) 'fecha_inicio': fechaInicio,
+      if (fechaFin != null) 'fecha_fin': fechaFin,
+      if (lugar != null) 'lugar': lugar,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CiclosTableCompanion copyWith({
+    Value<String>? id,
+    Value<String>? cursoId,
+    Value<String>? profesorId,
+    Value<int>? numeroCiclo,
+    Value<int>? anio,
+    Value<int>? totalClases,
+    Value<String>? diasClase,
+    Value<String>? horaInicio,
+    Value<String>? horaFin,
+    Value<DateTime>? fechaInicio,
+    Value<DateTime>? fechaFin,
+    Value<String?>? lugar,
+    Value<int>? rowid,
+  }) {
+    return CiclosTableCompanion(
+      id: id ?? this.id,
+      cursoId: cursoId ?? this.cursoId,
+      profesorId: profesorId ?? this.profesorId,
+      numeroCiclo: numeroCiclo ?? this.numeroCiclo,
+      anio: anio ?? this.anio,
+      totalClases: totalClases ?? this.totalClases,
+      diasClase: diasClase ?? this.diasClase,
+      horaInicio: horaInicio ?? this.horaInicio,
+      horaFin: horaFin ?? this.horaFin,
+      fechaInicio: fechaInicio ?? this.fechaInicio,
+      fechaFin: fechaFin ?? this.fechaFin,
+      lugar: lugar ?? this.lugar,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (cursoId.present) {
+      map['curso_id'] = Variable<String>(cursoId.value);
+    }
+    if (profesorId.present) {
+      map['profesor_id'] = Variable<String>(profesorId.value);
+    }
+    if (numeroCiclo.present) {
+      map['numero_ciclo'] = Variable<int>(numeroCiclo.value);
+    }
+    if (anio.present) {
+      map['anio'] = Variable<int>(anio.value);
+    }
+    if (totalClases.present) {
+      map['total_clases'] = Variable<int>(totalClases.value);
+    }
+    if (diasClase.present) {
+      map['dias_clase'] = Variable<String>(diasClase.value);
+    }
+    if (horaInicio.present) {
+      map['hora_inicio'] = Variable<String>(horaInicio.value);
+    }
+    if (horaFin.present) {
+      map['hora_fin'] = Variable<String>(horaFin.value);
+    }
+    if (fechaInicio.present) {
+      map['fecha_inicio'] = Variable<DateTime>(fechaInicio.value);
+    }
+    if (fechaFin.present) {
+      map['fecha_fin'] = Variable<DateTime>(fechaFin.value);
+    }
+    if (lugar.present) {
+      map['lugar'] = Variable<String>(lugar.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CiclosTableCompanion(')
+          ..write('id: $id, ')
+          ..write('cursoId: $cursoId, ')
+          ..write('profesorId: $profesorId, ')
+          ..write('numeroCiclo: $numeroCiclo, ')
+          ..write('anio: $anio, ')
+          ..write('totalClases: $totalClases, ')
+          ..write('diasClase: $diasClase, ')
+          ..write('horaInicio: $horaInicio, ')
+          ..write('horaFin: $horaFin, ')
+          ..write('fechaInicio: $fechaInicio, ')
+          ..write('fechaFin: $fechaFin, ')
+          ..write('lugar: $lugar, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $CursosTableTable cursosTable = $CursosTableTable(this);
+  late final $CiclosTableTable ciclosTable = $CiclosTableTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [cursosTable];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    cursosTable,
+    ciclosTable,
+  ];
 }
 
 typedef $$CursosTableTableCreateCompanionBuilder =
@@ -725,10 +1449,355 @@ typedef $$CursosTableTableProcessedTableManager =
       CursosTableData,
       PrefetchHooks Function()
     >;
+typedef $$CiclosTableTableCreateCompanionBuilder =
+    CiclosTableCompanion Function({
+      required String id,
+      required String cursoId,
+      required String profesorId,
+      required int numeroCiclo,
+      required int anio,
+      required int totalClases,
+      required String diasClase,
+      required String horaInicio,
+      required String horaFin,
+      required DateTime fechaInicio,
+      required DateTime fechaFin,
+      Value<String?> lugar,
+      Value<int> rowid,
+    });
+typedef $$CiclosTableTableUpdateCompanionBuilder =
+    CiclosTableCompanion Function({
+      Value<String> id,
+      Value<String> cursoId,
+      Value<String> profesorId,
+      Value<int> numeroCiclo,
+      Value<int> anio,
+      Value<int> totalClases,
+      Value<String> diasClase,
+      Value<String> horaInicio,
+      Value<String> horaFin,
+      Value<DateTime> fechaInicio,
+      Value<DateTime> fechaFin,
+      Value<String?> lugar,
+      Value<int> rowid,
+    });
+
+class $$CiclosTableTableFilterComposer
+    extends Composer<_$AppDatabase, $CiclosTableTable> {
+  $$CiclosTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cursoId => $composableBuilder(
+    column: $table.cursoId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get profesorId => $composableBuilder(
+    column: $table.profesorId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get numeroCiclo => $composableBuilder(
+    column: $table.numeroCiclo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get anio => $composableBuilder(
+    column: $table.anio,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalClases => $composableBuilder(
+    column: $table.totalClases,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get diasClase => $composableBuilder(
+    column: $table.diasClase,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get horaInicio => $composableBuilder(
+    column: $table.horaInicio,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get horaFin => $composableBuilder(
+    column: $table.horaFin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fechaInicio => $composableBuilder(
+    column: $table.fechaInicio,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fechaFin => $composableBuilder(
+    column: $table.fechaFin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lugar => $composableBuilder(
+    column: $table.lugar,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CiclosTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $CiclosTableTable> {
+  $$CiclosTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cursoId => $composableBuilder(
+    column: $table.cursoId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get profesorId => $composableBuilder(
+    column: $table.profesorId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get numeroCiclo => $composableBuilder(
+    column: $table.numeroCiclo,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get anio => $composableBuilder(
+    column: $table.anio,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalClases => $composableBuilder(
+    column: $table.totalClases,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get diasClase => $composableBuilder(
+    column: $table.diasClase,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get horaInicio => $composableBuilder(
+    column: $table.horaInicio,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get horaFin => $composableBuilder(
+    column: $table.horaFin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fechaInicio => $composableBuilder(
+    column: $table.fechaInicio,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fechaFin => $composableBuilder(
+    column: $table.fechaFin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lugar => $composableBuilder(
+    column: $table.lugar,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CiclosTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CiclosTableTable> {
+  $$CiclosTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get cursoId =>
+      $composableBuilder(column: $table.cursoId, builder: (column) => column);
+
+  GeneratedColumn<String> get profesorId => $composableBuilder(
+    column: $table.profesorId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get numeroCiclo => $composableBuilder(
+    column: $table.numeroCiclo,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get anio =>
+      $composableBuilder(column: $table.anio, builder: (column) => column);
+
+  GeneratedColumn<int> get totalClases => $composableBuilder(
+    column: $table.totalClases,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get diasClase =>
+      $composableBuilder(column: $table.diasClase, builder: (column) => column);
+
+  GeneratedColumn<String> get horaInicio => $composableBuilder(
+    column: $table.horaInicio,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get horaFin =>
+      $composableBuilder(column: $table.horaFin, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get fechaInicio => $composableBuilder(
+    column: $table.fechaInicio,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get fechaFin =>
+      $composableBuilder(column: $table.fechaFin, builder: (column) => column);
+
+  GeneratedColumn<String> get lugar =>
+      $composableBuilder(column: $table.lugar, builder: (column) => column);
+}
+
+class $$CiclosTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CiclosTableTable,
+          CiclosTableData,
+          $$CiclosTableTableFilterComposer,
+          $$CiclosTableTableOrderingComposer,
+          $$CiclosTableTableAnnotationComposer,
+          $$CiclosTableTableCreateCompanionBuilder,
+          $$CiclosTableTableUpdateCompanionBuilder,
+          (
+            CiclosTableData,
+            BaseReferences<_$AppDatabase, $CiclosTableTable, CiclosTableData>,
+          ),
+          CiclosTableData,
+          PrefetchHooks Function()
+        > {
+  $$CiclosTableTableTableManager(_$AppDatabase db, $CiclosTableTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CiclosTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CiclosTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CiclosTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> cursoId = const Value.absent(),
+                Value<String> profesorId = const Value.absent(),
+                Value<int> numeroCiclo = const Value.absent(),
+                Value<int> anio = const Value.absent(),
+                Value<int> totalClases = const Value.absent(),
+                Value<String> diasClase = const Value.absent(),
+                Value<String> horaInicio = const Value.absent(),
+                Value<String> horaFin = const Value.absent(),
+                Value<DateTime> fechaInicio = const Value.absent(),
+                Value<DateTime> fechaFin = const Value.absent(),
+                Value<String?> lugar = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CiclosTableCompanion(
+                id: id,
+                cursoId: cursoId,
+                profesorId: profesorId,
+                numeroCiclo: numeroCiclo,
+                anio: anio,
+                totalClases: totalClases,
+                diasClase: diasClase,
+                horaInicio: horaInicio,
+                horaFin: horaFin,
+                fechaInicio: fechaInicio,
+                fechaFin: fechaFin,
+                lugar: lugar,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String cursoId,
+                required String profesorId,
+                required int numeroCiclo,
+                required int anio,
+                required int totalClases,
+                required String diasClase,
+                required String horaInicio,
+                required String horaFin,
+                required DateTime fechaInicio,
+                required DateTime fechaFin,
+                Value<String?> lugar = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CiclosTableCompanion.insert(
+                id: id,
+                cursoId: cursoId,
+                profesorId: profesorId,
+                numeroCiclo: numeroCiclo,
+                anio: anio,
+                totalClases: totalClases,
+                diasClase: diasClase,
+                horaInicio: horaInicio,
+                horaFin: horaFin,
+                fechaInicio: fechaInicio,
+                fechaFin: fechaFin,
+                lugar: lugar,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CiclosTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CiclosTableTable,
+      CiclosTableData,
+      $$CiclosTableTableFilterComposer,
+      $$CiclosTableTableOrderingComposer,
+      $$CiclosTableTableAnnotationComposer,
+      $$CiclosTableTableCreateCompanionBuilder,
+      $$CiclosTableTableUpdateCompanionBuilder,
+      (
+        CiclosTableData,
+        BaseReferences<_$AppDatabase, $CiclosTableTable, CiclosTableData>,
+      ),
+      CiclosTableData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
   $$CursosTableTableTableManager get cursosTable =>
       $$CursosTableTableTableManager(_db, _db.cursosTable);
+  $$CiclosTableTableTableManager get ciclosTable =>
+      $$CiclosTableTableTableManager(_db, _db.ciclosTable);
 }
