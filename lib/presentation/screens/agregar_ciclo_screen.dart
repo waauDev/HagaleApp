@@ -29,7 +29,8 @@ class  _AgregarCicloScreenState extends ConsumerState<AgregarCicloScreen>{
 
   List<DiaSemana> _diasSeleccionados = [];
   DateTime? _fechaInicio;
-  DateTime? _fechaFin;
+  final _claseEvaluacionController = TextEditingController();
+
 
 
   bool _guardando = false;
@@ -39,6 +40,7 @@ class  _AgregarCicloScreenState extends ConsumerState<AgregarCicloScreen>{
     _numeroCicloController.dispose();
     _anioController.dispose();
     _totalClasesController.dispose();
+    _claseEvaluacionController.dispose();
     super.dispose();
   }
 
@@ -52,7 +54,7 @@ class  _AgregarCicloScreenState extends ConsumerState<AgregarCicloScreen>{
         if(esInicio){
           _fechaInicio = fecha;
         }else{
-          _fechaFin = fecha;
+          fecha;
         }
       });
     }
@@ -87,7 +89,6 @@ class  _AgregarCicloScreenState extends ConsumerState<AgregarCicloScreen>{
     _horaInicio ==  null||
     _horaFin == null ||
       _fechaInicio == null || 
-      _fechaFin == null || 
       _diasSeleccionados.isEmpty){
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content:Text('Completa los datos antes de guardar!')),
@@ -98,13 +99,13 @@ class  _AgregarCicloScreenState extends ConsumerState<AgregarCicloScreen>{
     final numeroCiclo = int.tryParse(_numeroCicloController.text.trim());
     final anio = int.tryParse(_anioController.text.trim());
     final totalClases = int.tryParse(_totalClasesController.text.trim());
+    final claseEvaluacion = int.tryParse(_claseEvaluacionController.text.trim());
 
-    if(numeroCiclo == null || anio == null || totalClases== null){
+    if(numeroCiclo == null || anio == null || totalClases== null || claseEvaluacion==null){
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Numero de ciclo, año y clases debe ser numero entero')),
       );
       return;
-
     }
 
     setState(()=>_guardando= true);
@@ -122,20 +123,23 @@ class  _AgregarCicloScreenState extends ConsumerState<AgregarCicloScreen>{
       horaInicio: _formatearHora(_horaInicio!),
       horaFin: _formatearHora(_horaFin!),
       fechaInicio: _fechaInicio!,
-      fechaFin: _fechaFin!,
+      fechaFin: _fechaInicio!,
     );
 
     await ref 
       .read(ciclosPorCursoProvider(widget.cursoId).notifier)
-      .agregarCiclo(nuevoCiclo);
+      .crearCicloConClases(ciclo: nuevoCiclo, numeroClaseEvaluacion: claseEvaluacion);
     
     if(mounted) Navigator.of(context).pop();
-    }catch(e){
-      if(mounted){
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('El error al guardar: $e')),
-          );
-      }
+    
+    }catch(e,stackTrace){
+      debugPrint('Error al guardar ciclo:$e');
+      debugPrint('$stackTrace');
+      // if(mounted){
+      //   ScaffoldMessenger.of(context).showSnackBar(
+      //     SnackBar(content: Text('El error al guardar: $e')),
+      //     );
+      
     }finally{
       if(mounted) setState(()=>_guardando = false);
     }
@@ -182,6 +186,20 @@ class  _AgregarCicloScreenState extends ConsumerState<AgregarCicloScreen>{
             trailing: const Icon(Icons.access_time),
             onTap:()=> _elegirHora(esInicio:false),
           ),
+          const SizedBox(height: 12,),
+          ListTile(
+            title: Text(_fechaInicio == null ? 
+              'Elegir fecha inicio': 
+              'Inicio: ${_fechaInicio!.day}/${_fechaInicio!.month}/${_fechaInicio!.year}'),
+            trailing: const Icon(Icons.calendar_today),
+            onTap: ()=> _elegirFecha(esInicio: true),
+            ),
+          const SizedBox(height: 12,),
+          ShadInput(
+            controller: _claseEvaluacionController,
+            placeholder: const Text('¿En que clase es la evaluacion? (ej.6)'),
+            keyboardType: TextInputType.number,
+          ),
           const SizedBox(height: 20,),
           Text('Dias de clase', style: ShadTheme.of(context).textTheme.h4,),
           ...DiaSemana.values.map(
@@ -199,22 +217,6 @@ class  _AgregarCicloScreenState extends ConsumerState<AgregarCicloScreen>{
               }
 
             ),
-          ),
-          const SizedBox(height: 12,),
-          ListTile(
-            title: Text(_fechaInicio == null ? 
-              'Elegir fecha inicio': 
-              'Inicio: ${_fechaInicio!.day}/${_fechaInicio!.month}/${_fechaInicio!.year}'),
-            trailing: const Icon(Icons.calendar_today),
-            onTap: ()=> _elegirFecha(esInicio: true),
-            ),
-          ListTile(
-            title: Text(_fechaFin == null? 
-                'Elegir fecha final'
-                : 'Fin: ${_fechaFin!.day}/${_fechaFin!.month}/${_fechaFin!.year}'),
-            trailing: const Icon(Icons.calendar_today),
-            onTap: ()=> _elegirFecha(esInicio: false),
-            
           ),
           const SizedBox(height: 24,),
           ShadButton(
