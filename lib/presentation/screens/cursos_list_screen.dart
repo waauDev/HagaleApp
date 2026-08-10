@@ -25,23 +25,26 @@ class CursosListScreen extends ConsumerWidget{
             final curso = cursos[index];
             return Padding(
               padding: const EdgeInsets.only(bottom:12),
-              child: ShadCard(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(curso.nombre, style: ShadTheme.of(context).textTheme.h4),
-                      const SizedBox(height: 4,),
-                      Text(
-                        'Nivel actual:${curso.nivelActual}',
-                        style: ShadTheme.of(context).textTheme.muted,
-                      )
+              child:GestureDetector(
+                onTap: ()=> context.push('cursos/${curso.id}?nombre=${curso.nombre}'),  
+                child: ShadCard(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(curso.nombre, style: ShadTheme.of(context).textTheme.h4),
+                        const SizedBox(height: 4,),
+                        Text(
+                          'Nivel actual:${curso.nivelActual}',
+                          style: ShadTheme.of(context).textTheme.muted,
+                        )
 
-                    ],
-                  ),
-                  ),
-              ),
+                      ],
+                    ),
+                    ),
+                ),
+              )
               );
           },
         )
